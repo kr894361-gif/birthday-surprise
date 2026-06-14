@@ -1,0 +1,798 @@
+/* ===========================
+        GLOBAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+body{
+    position:relative;
+}
+
+/* ===========================
+        PAGES
+=========================== */
+
+.page{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    transition:1s;
+
+}
+
+.active{
+    display:flex;
+}
+
+/* ===========================
+      COMMON BACKGROUND
+=========================== */
+
+.overlay,
+.finalOverlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:1;
+
+}
+
+/* ===========================
+       INTRO PAGE
+=========================== */
+
+#introPage{
+
+    background:url("images/photo1.jpeg")
+    center center/cover no-repeat;
+
+    animation:zoomBg 18s infinite alternate;
+
+}
+
+@keyframes zoomBg{
+
+    from{
+        background-size:100%;
+    }
+
+    to{
+        background-size:115%;
+    }
+
+}
+
+.introContent{
+
+    position:relative;
+
+    z-index:10;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+.introContent h1{
+
+    font-size:70px;
+
+    font-family:'Great Vibes',cursive;
+
+    text-shadow:
+    0 0 20px pink,
+    0 0 40px white;
+
+}
+
+.introContent p{
+
+    margin-top:20px;
+
+    font-size:24px;
+
+    line-height:1.7;
+
+}
+
+.introContent button{
+
+    margin-top:40px;
+
+}
+
+/* ===========================
+        LOGIN PAGE
+=========================== */
+
+#loginPage{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #2b1055,
+
+    #7597de,
+
+    #ff4d6d
+
+    );
+
+}
+
+.stars{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(
+
+    white 1px,
+
+    transparent 1px
+
+    );
+
+    background-size:40px 40px;
+
+    opacity:.25;
+
+    animation:starMove 40s linear infinite;
+
+}
+
+@keyframes starMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(120px);
+
+    }
+
+}
+
+.loginCard{
+
+    position:relative;
+
+    z-index:10;
+
+    width:420px;
+
+    background:
+
+    rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    text-align:center;
+
+    color:white;
+
+    box-shadow:
+
+    0 10px 40px rgba(0,0,0,.3);
+
+}
+
+.loginCard h1{
+
+    margin-bottom:15px;
+
+}
+
+.loginCard p{
+
+    margin-bottom:20px;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    outline:none;
+
+    font-size:18px;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+        BUTTONS
+=========================== */
+
+button{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    background:#ffd166;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+
+    0 0 20px gold;
+
+}
+
+/* ===========================
+       BACK BUTTON
+=========================== */
+
+.backBtn{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    font-size:26px;
+
+    background:
+
+    rgba(255,255,255,.2);
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+    z-index:100;
+
+}
+
+.backBtn:hover{
+
+    background:#ff006e;
+
+}
+
+/* ===========================
+      COUNTDOWN
+=========================== */
+
+#countdownPage{
+
+    background:black;
+
+}
+
+#count{
+
+    color:white;
+
+    font-size:220px;
+
+    text-shadow:
+
+    0 0 20px white,
+
+    0 0 40px pink;
+
+    animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+    50%{
+
+        transform:scale(1.1);
+
+    }
+
+}
+
+/* ===========================
+        GALLERY
+=========================== */
+
+/*==========================
+        GALLERY
+==========================*/
+
+#galleryPage{
+
+    background:#000;
+
+}
+
+/* Memory Wall */
+
+.memoryWall{
+
+    position:absolute;
+
+    inset:0;
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    grid-template-rows:repeat(4,1fr);
+
+    gap:15px;
+
+    padding:20px;
+
+    z-index:1;
+
+}
+
+.memoryWall img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    opacity:.28;
+
+    filter:blur(2px);
+
+    transition:.8s;
+
+}
+
+/* Blur Background */
+
+.galleryBackground{
+
+    position:absolute;
+
+    inset:0;
+
+    background-size:cover;
+
+    background-position:center;
+
+    transform:scale(1.2);
+
+    filter:blur(20px);
+
+    opacity:.35;
+
+    z-index:2;
+
+    transition:1s;
+
+}
+
+/* Main Photo */
+
+.galleryCenter{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+.galleryCenter img{
+
+    width:min(85vw,520px);
+
+    height:min(75vh,650px);
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    border:8px solid white;
+
+    box-shadow:
+
+    0 0 25px white,
+
+    0 0 50px pink,
+
+    0 0 80px rgba(255,105,180,.6);
+
+    transition:1s;
+
+    animation:photoFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes photoFloat{
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.memoryWall{
+
+grid-template-columns:repeat(4,1fr);
+
+grid-template-rows:repeat(5,1fr);
+
+gap:8px;
+
+padding:10px;
+
+}
+
+.memoryWall img{
+
+border-radius:8px;
+
+}
+
+}
+
+/* ===========================
+        LETTER
+=========================== */
+
+#letterPage{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #fff8dc,
+
+    #ffe4ec
+
+    );
+
+}
+
+.letterBox{
+
+    width:min(90%,800px);
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    box-shadow:
+
+    0 0 30px rgba(0,0,0,.2);
+
+}
+
+.letterBox h1{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:60px;
+
+}
+#message{
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    line-height: 1.9;
+   white-space: inherit;
+}
+
+/* ===========================
+      BIRTHDAY PAGE
+=========================== */
+
+#birthdayPage{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #240046,
+
+    #5a189a,
+
+    #ff006e
+
+    );
+
+}
+
+#birthdayText{
+
+    color:white;
+
+    font-size:90px;
+
+    text-align:center;
+
+    text-shadow:
+
+    0 0 20px white,
+
+    0 0 40px pink,
+
+    0 0 80px pink;
+
+}
+
+/* ===========================
+      FINAL PAGE
+=========================== */
+
+#finalPage{
+
+    background:url("images/photo20.jpeg")
+    center center/cover;
+
+}
+
+.finalContent{
+
+    position:relative;
+
+    z-index:10;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+.finalPhoto{
+
+    width:320px;
+
+    height:320px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:8px solid white;
+
+    box-shadow:
+
+    0 0 30px white,
+
+    0 0 70px pink;
+
+    animation:floatPhoto 4s infinite;
+
+}
+
+@keyframes floatPhoto{
+
+    50%{
+
+        transform:
+
+        translateY(-12px);
+
+    }
+
+}
+
+.finalContent h1{
+
+    margin-top:25px;
+
+    font-size:60px;
+
+    text-shadow:
+
+    0 0 20px white,
+
+    0 0 40px pink;
+
+}
+
+.finalContent p{
+
+    margin-top:20px;
+
+    font-size:28px;
+
+}
+
+/* ===========================
+     FLOATING HEARTS
+=========================== */
+
+#heartContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+}
+
+/* ===========================
+      MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.introContent h1{
+
+font-size:42px;
+
+}
+
+.introContent p{
+
+font-size:18px;
+
+}
+
+.loginCard{
+
+width:90%;
+
+padding:25px;
+
+}
+
+#count{
+
+font-size:120px;
+
+}
+
+.galleryCenter img{
+
+width:90vw;
+
+height:auto;
+
+}
+
+#message{
+
+font-size:24px;
+
+}
+
+#birthdayText{
+
+font-size:42px;
+
+}
+
+.finalPhoto{
+
+width:220px;
+
+height:220px;
+
+}
+
+.finalContent h1{
+
+font-size:36px;
+
+}
+
+.finalContent p{
+
+font-size:20px;
+
+}
+
+}
+
+
+
+/*Every moment I follow you
+became a beautiful memory.
+
+Your smile,
+your kindness,
+and your cuteness
+make life brighter.
+
+May this birthday bring
+happiness,
+success,
+my love.
+
+You don't know me,
+but I know you,
+and I have been following you every day in college.
+
+I think you don't have any love,
+I wish to be your lover,
+and bring you endless smiles.
+
+Thank you for giving me the chance
+to see you and become
+a part of my life.
+
+Happy Birthday Jyoshna ❤️`;

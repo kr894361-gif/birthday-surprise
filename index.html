@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Journey Of Memories ❤️</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<audio id="bgMusic"></audio>
+
+<!-- ===================================== -->
+<!-- INTRO PAGE -->
+<!-- ===================================== -->
+
+<section class="page active" id="introPage">
+
+    <div class="overlay"></div>
+
+    <div class="introContent">
+
+        <h1>
+            Jyoshna my gift is waiting for you 🎁
+        </h1>
+
+        <p>
+
+            Some people become memories,
+            <br>
+            Some memories become forever ❤️
+
+        </p>
+
+        <button onclick="goLogin()">
+
+            Begin ur Suprise
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- LOGIN PAGE -->
+<!-- ===================================== -->
+
+<section class="page" id="loginPage">
+
+    <div class="stars"></div>
+
+    <div class="loginCard">
+
+        <h1>
+
+            ❤️ Welcome ❤️
+
+        </h1>
+
+        <p>
+
+            Enter Your Secret Birthday PIN is 1506 
+
+        </p>
+
+        <input
+            type="password"
+            id="pin"
+            placeholder="1506">
+
+        <button onclick="checkPin()">
+
+            Enter
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- COUNTDOWN -->
+<!-- ===================================== -->
+
+<section class="page" id="countdownPage">
+
+    <button class="backBtn" onclick="previousPage()">
+
+        ⬅
+
+    </button>
+
+    <h1 id="count">
+
+        3
+
+    </h1>
+
+</section>
+
+<!-- ===================================== -->
+<!-- GALLERY -->
+<!-- ===================================== -->
+
+<section class="page" id="galleryPage">
+
+    <button class="backBtn" onclick="previousPage()">
+        ⬅
+    </button>
+
+    <!-- Memory Wall -->
+    <div class="memoryWall" id="memoryWall"></div>
+
+    <!-- Blur Background -->
+    <div class="galleryBackground"></div>
+
+    <!-- Main Image -->
+    <div class="galleryCenter">
+
+        <img
+        id="galleryImg"
+        src="images/photo1.jpeg">
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- LETTER -->
+<!-- ===================================== -->
+
+<section class="page" id="letterPage">
+
+    <button class="backBtn" onclick="previousPage()">
+
+        ⬅
+
+    </button>
+
+    <div class="letterBox">
+
+        <h1>
+
+            💌 For You
+
+        </h1>
+
+        <p id="message">
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- HAPPY BIRTHDAY -->
+<!-- ===================================== -->
+
+<section class="page" id="birthdayPage">
+
+    <button class="backBtn" onclick="previousPage()">
+
+        ⬅
+
+    </button>
+
+    <h1 id="birthdayText">
+
+    </h1>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FINAL PAGE -->
+<!-- ===================================== -->
+
+<section class="page" id="finalPage">
+
+    <button class="backBtn" onclick="previousPage()">
+
+        ⬅
+
+    </button>
+
+    <div class="finalOverlay"></div>
+
+    <div class="finalContent">
+
+        <img
+            src="images/photo20.jpeg"
+            class="finalPhoto">
+
+        <h1>
+
+             HAPPY BIRTHDAY to My Future  ❤️
+
+        </h1>
+
+        <p>
+
+            Thank You For Being
+            <br>
+            Part Of My Life ❤️
+            <br>
+            Let us Meet in the college at last exam 😎
+            <br>
+            Ms.128
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Floating Hearts -->
+
+<div id="heartContainer">
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
